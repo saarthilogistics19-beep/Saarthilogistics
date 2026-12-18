@@ -91,7 +91,7 @@ section[id]{scroll-margin-top:80px}
 .burger span{display:block;width:20px;height:2px;border-radius:2px;background:#142B50}
 .burger:focus-visible,.mnav__close:focus-visible{outline:2px solid #F5A623;outline-offset:2px}
 
-/* Mobile slide-in menu: slides from the left edge to the right */
+/* Mobile slide-in menu: docked on the right, slides in from the right edge */
 .mnav{display:none}
 @media (max-width:860px){
   .mnav{display:block;position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none;transition:visibility 0s linear .35s}
@@ -99,14 +99,14 @@ section[id]{scroll-margin-top:80px}
 }
 .mnav__overlay{position:absolute;inset:0;background:rgba(14,31,59,.55);opacity:0;transition:opacity .35s ease}
 .mnav.is-open .mnav__overlay{opacity:1}
-.mnav__panel{position:absolute;top:0;left:0;bottom:0;width:min(84vw,340px);background:#FFFFFF;display:flex;flex-direction:column;padding:16px 22px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;transform:translateX(-100%);transition:transform .35s cubic-bezier(.65,0,.35,1);box-shadow:12px 0 40px rgba(14,31,59,.25)}
+.mnav__panel{position:absolute;top:0;right:0;bottom:0;width:min(84vw,340px);background:#FFFFFF;display:flex;flex-direction:column;padding:16px 22px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;transform:translateX(100%);transition:transform .35s cubic-bezier(.65,0,.35,1);box-shadow:-12px 0 40px rgba(14,31,59,.25)}
 .mnav.is-open .mnav__panel{transform:translateX(0)}
 .mnav__top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #E3E7ED}
 .mnav__logo{display:flex}
 .mnav__logo img{height:40px;width:auto;display:block}
 .mnav__close{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #E3E7ED;border-radius:10px;background:#FFFFFF;color:#142B50;cursor:pointer}
 .mnav__links{list-style:none;margin:8px 0 0;padding:0}
-.mnav__links li{opacity:0;transform:translateX(-16px);transition:opacity .3s ease,transform .3s ease}
+.mnav__links li{opacity:0;transform:translateX(16px);transition:opacity .3s ease,transform .3s ease}
 .mnav.is-open .mnav__links li{opacity:1;transform:none;transition-delay:calc(.12s + var(--i) * .05s)}
 .mnav__links a,.mnav__links a:hover{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #E3E7ED;font-size:17px;font-weight:600;color:#142B50;text-decoration:none}
 .mnav__links a svg{color:#F5A623;flex-shrink:0}

@@ -38,17 +38,6 @@ export default function Header() {
     <>
       <header className="site-header">
         <div className="site-header__inner">
-          <button
-            ref={burgerRef}
-            type="button"
-            className="burger"
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-          >
-            <span /><span /><span />
-          </button>
           <a href="#home" className="site-header__logo">
             <img src={logo} alt="SAARTHI LOGISTICS" width="174" height="52" fetchpriority="high" />
           </a>
@@ -60,10 +49,21 @@ export default function Header() {
             </div>
             <a href="#quote" className="btn btn-amber site-nav__cta">Get a Quote</a>
           </nav>
+          <button
+            ref={burgerRef}
+            type="button"
+            className="burger"
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(true)}
+          >
+            <span /><span /><span />
+          </button>
         </div>
       </header>
 
-      {/* Mobile slide-in menu (left → right). Kept outside <header> so it covers the full screen. */}
+      {/* Mobile slide-in menu, docked on the right side. Kept outside <header> so it covers the full screen. */}
       <div className={`mnav${open ? ' is-open' : ''}`} aria-hidden={!open}>
         <div className="mnav__overlay" onClick={close} />
         <nav id="mobile-menu" className="mnav__panel" aria-label="Mobile">
