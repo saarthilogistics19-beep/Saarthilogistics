@@ -26,6 +26,24 @@ src/
   assets/images, fonts
 ```
 
+## Analytics (Google Tag Manager `GTM-KF9CBCH4`)
+
+Loaded in `index.html`. Custom events pushed to `dataLayer` (use as "Custom Event" triggers in GTM):
+
+| Event | When |
+| --- | --- |
+| `generate_lead` | Quote form submitted (`vehicle_requirement`, `frequency`) |
+| `whatsapp_click` | Any WhatsApp link/button clicked |
+| `phone_click` | Any phone number clicked |
+| `email_click` | Any email address clicked |
+
+## SEO
+
+- `npm run build` pre-renders the full page into `dist/index.html` (crawlers see all content without JavaScript).
+- Meta tags, Open Graph / Twitter cards, canonical URL and JSON-LD (LocalBusiness) are in `index.html`.
+- `public/` holds `robots.txt`, `sitemap.xml`, favicons, `og-image.jpg` and `site.webmanifest`.
+- The domain is set to `https://saarthilogistics.in` – change it in `index.html`, `robots.txt` and `sitemap.xml` if different.
+
 ## Notes
 
 - The quote form shows the "Thank you" message but does not send data anywhere yet.

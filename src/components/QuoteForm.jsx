@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF, VEHICLE, WHATSAPP_DISPLAY, WHATSAPP_MESSAGES, waLink } from '../data/content.js';
 import { CheckIcon, MailIcon, PhoneIcon, WhatsAppIcon } from './Icons.jsx';
+import { track } from '../analytics.js';
 
 // [form field name, label used in the WhatsApp message]
 const FORM_FIELDS = [
@@ -31,6 +32,11 @@ export default function QuoteForm({ vehicle, setVehicle }) {
       .filter(([, value]) => value)
       .map(([label, value]) => `*${label}:* ${value}`);
     const message = [WHATSAPP_MESSAGES.formIntro, '', ...lines].join('\n');
+    track('generate_lead', {
+      form_name: 'quote_form',
+      vehicle_requirement: String(data.get('vehicle') || ''),
+      frequency: String(data.get('frequency') || '')
+    });
     window.open(waLink(message), '_blank', 'noopener,noreferrer');
     setSent(true);
   };

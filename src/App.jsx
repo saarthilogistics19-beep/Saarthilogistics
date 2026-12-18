@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { trackContactClicks } from './analytics.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -16,6 +17,8 @@ import WhatsAppButton from './components/WhatsAppButton.jsx';
 export default function App() {
   // Vehicle category chosen from Services / Industries, pre-fills the quote form.
   const [vehicle, setVehicle] = useState('');
+
+  useEffect(() => trackContactClicks(), []);
 
   return (
     <div className="page">
